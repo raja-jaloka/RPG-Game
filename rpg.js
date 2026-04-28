@@ -20,7 +20,7 @@ const locations=[
     {
         name:"Town Square",
         "button text":["Go to Store","Go to Cave","Fight Demon"],
-        "button functions": [goStore,goCave,goFight],
+        "button functions": [goStore,goCave,fightDemon],
         text:"Welcome back to the town. You see a sign that says \"Store\" and another that says \"Cave\"."
 
     },
@@ -33,8 +33,32 @@ const locations=[
     {
         name:"Cave",
         "button text":["Fight Slime","Fight Goblin","Go Town"],
-        "button functions": [goFight,goFight,goTown],
+        "button functions": [fightSlime,fightGoblin,goTown],
         text:"You entered the cave. You see some monsters and decide to fight them."
+    },
+    {
+        name:"Arena",
+        "button text": ["Attack","Dodge","Run Away"],
+        "Button functions": [attack,dodge,goTown],
+        text:"You entered the arena. You see a demon and decide to fight it."
+    },
+    {
+        name:"Behold Our Hero!",
+        "button text": ["Go to Town","Go to Store","Go to Cave"],
+        "button functions": [goTown,goStore,goCave],
+        text:"You defeated the demon! You are victorious! You see a sign that says \"Town Square\" and another that says \"Store\" and another that says \"Cave\"."
+    },
+    {
+        name:"You Lose",
+        "button text": ["Try Again","Restart","Go to Store"],
+        "button functions": [goTown,restart,goStore],
+        text:"You lost, but remember rome wasn't build in a day! try again try harder!"
+    },
+    {
+        name:"Win",
+        "button text": ["Replay","Replay","Replay"],
+        "button functions": [restart,restart,restart],
+        text:"Congratulations! You defeated the dragon and saved the kingdom! You are a true hero!"
     }
 ]
 const weapons=[
@@ -105,6 +129,29 @@ const weapons=[
     }
 
 ]
+const monsters=[
+    {
+        name:"Slime",
+        level:2,
+        health:15,
+        gold:10,
+        xp:5
+    },
+    {
+        name:"Goblin",
+        level:8,
+        health:60,
+        gold:50,
+        xp:25
+    },
+    {
+        name:"Demon",
+        level:20,
+        health:300,
+        gold:100,
+        xp:100
+    }
+]
 
 
 //initialise buttons
@@ -114,6 +161,7 @@ button3.onclick=goFight;
 
 //initialize in-game functions
 function update(Location){
+    monsterStats.style.display="none";
     button1.innerText=Location["button text"][0];
     button2.innerText=Location["button text"][1];
     button3.innerText=Location["button text"][2];
@@ -131,9 +179,6 @@ function goStore(){
 function goCave(){
     update(locations[2]);
     
-}
-function goFight(){
-    text.innerText="Get Ready Slayer! A wild demon has appeared!";
 }
 function buyhealth(){
     if(gold>=10){
@@ -179,4 +224,66 @@ function sellWeapon(){
     else{
         text.innerText="Selling a Staff? Boy! you are really broke.";
     }
+}
+
+function fightSlime(){
+    fighting=0;
+    goFight();
+}
+function fightGoblin(){
+    fighting=1;
+    goFight();
+}
+function fightDemon(){
+    fighting=2;
+    goFight();
+}
+function goFight(){
+    update(locations[3]);
+    monsterHealth=monsters[fighting].health;
+    MonsterName.innerText=monsters[fighting].name;
+    MonsterHealth.innerText=monsterHealth;
+    monsterStats.style.display="block";
+}
+function attack(){
+    text.innerText="You attacked the "+monsters[fighting].name+"with your "+weapons[CurrentWeapon]name+".";
+    monsterHealth-=weapons[CurrentWeapon].power + Math.floor(Math.random()*xp)+1;
+    MonsterHealth.innerText=monsterHealth;
+    health-=monsters[fighting].level 
+    HealthText.innerText=health;
+    if(health<=0){
+        lose();
+    }
+    else if(monsterHealth<=0){
+        fighting===2 ? Win() : defeatMonster();
+    }
+}
+function lose(){
+    update(locations[5]);
+}
+function dodge(){
+    text.innerText="You dodged the attack from the "+monsters[fighting].name+".";
+}
+function restart(){
+    health=100;
+    inventory=["Staff"];
+    CurrentWeapon=0;
+    xp=0;
+    gold=50;
+    health=100;
+    XPText.innerText=xp;
+    GoldText.innerText=gold;
+    HealthText.innerText=health;
+    goTown();
+}
+function defeatMonster(){
+    gold+=monsters[fighting].gold;
+    GoldText.innerText=gold;
+    xp+=monsters[fighting].xp;
+    XPText.innerText=xp;
+    text.innerText="You defeated the "+monsters[fighting].name+"!";
+    update(locations[4]);
+}
+function Win(){
+    update(locations[6]);
 }
