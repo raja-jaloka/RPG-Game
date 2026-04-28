@@ -18,17 +18,23 @@ const MonsterHealth=document.querySelector("#MonsterHealth");
 
 const locations=[
     {
-        name:"town square",
+        name:"Town Square",
         "button text":["Go to Store","Go to Cave","Fight Demon"],
         "button functions": [goStore,goCave,goFight],
         text:"Welcome back to the town. You see a sign that says \"Store\" and another that says \"Cave\"."
 
     },
     {
-        name:"store",
+        name:"Store",
         "button text":["Buy 10 health (10 gold)","Buy Weapons (30 gold)","Go Town"],
         "button functions": [buyhealth,buyWeapon,goTown],
         text:"You entered the store."
+    },
+    {
+        name:"Cave",
+        "button text":["Fight Slime","Fight Goblin","Go Town"],
+        "button functions": [goFight,goFight,goTown],
+        text:"You entered the cave. You see some monsters and decide to fight them."
     }
 ]
 
@@ -54,7 +60,7 @@ function goStore(){
     update(locations[1]);
 }
 function goCave(){
-    text.innerText="You entered the cave.";
+    update(locations[2]);
     
 }
 function goFight(){
