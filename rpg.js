@@ -247,14 +247,14 @@ function goFight(){
 }
 function attack(){
     text.innerText="You attacked the " + monsters[fighting].name + "with your " + weapons[CurrentWeapon].name + ".";
-    monsterHealth-=weapons[CurrentWeapon].power + Math.floor(Math.random()*xp)+1;
-    MonsterHealth.innerText=monsterHealth;
+    health-=monsters[fighting].level
     if(isMonsterHit()){
-        health-=monsters[fighting].level
+        monsterHealth-=weapons[CurrentWeapon].power + Math.floor(Math.random()*xp)+1;
     } 
     else{
         text.innerText="Brace! You missed!";
     }
+    MonsterHealth.innerText=monsterHealth;
     HealthText.innerText=health;
     if(health<=0){
         lose();
