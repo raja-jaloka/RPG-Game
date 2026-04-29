@@ -39,7 +39,7 @@ const locations=[
     {
         name:"Arena",
         "button text": ["Attack","Dodge","Run Away"],
-        "Button functions": [attack,dodge,goTown],
+        "button functions": [attack,dodge,goTown],
         text:"You entered the arena. You see a demon and decide to fight it."
     },
     {
@@ -246,10 +246,15 @@ function goFight(){
     monsterStats.style.display="block";
 }
 function attack(){
-    text.innerText="You attacked the "+monsters[fighting].name+"with your "+weapons[CurrentWeapon]name+".";
+    text.innerText="You attacked the " + monsters[fighting].name + "with your " + weapons[CurrentWeapon].name + ".";
     monsterHealth-=weapons[CurrentWeapon].power + Math.floor(Math.random()*xp)+1;
     MonsterHealth.innerText=monsterHealth;
-    health-=monsters[fighting].level 
+    if(isMonsterHit()){
+        health-=monsters[fighting].level
+    } 
+    else{
+        text.innerText="Brace! You missed!";
+    }
     HealthText.innerText=health;
     if(health<=0){
         lose();
@@ -257,12 +262,19 @@ function attack(){
     else if(monsterHealth<=0){
         fighting===2 ? Win() : defeatMonster();
     }
+    if(Math.random()<=0.1){
+        text.innerText="You broke your" + inventory.pop() + "in the fight!";
+        CurrentWeapon--;
+    }
+}
+function isMonsterHit(){
+    return Math.random()>0.3;
 }
 function lose(){
     update(locations[5]);
 }
 function dodge(){
-    text.innerText="You dodged the attack from the "+monsters[fighting].name+".";
+    text.innerText="You dodged the attack from the " + monsters[fighting].name + ".";
 }
 function restart(){
     health=100;
